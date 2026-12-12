@@ -10,7 +10,7 @@ ARBV protects mobile banking biometric authentication from adversarial attacks u
 - **FAAL**: federated adversarial learning, so devices adapt to new attacks without sharing raw biometric data
  
 ### Architecture
-
+ 
 ```mermaid
 flowchart LR
     A[Biometric Input<br/>Face · Fingerprint · Voice] --> B[Preprocessing &<br/>Feature Extraction]
@@ -34,9 +34,24 @@ Federated:   θ ← θ − η · Σ (n_i / n) ∇L_i        # privacy-preserving
  
 ### Results
  
-#### Verification accuracy (higher is better)
+Legend (both charts): 🔵 **ARBV (proposed)** · ⚪ Bimodal User Verification · 🟠 CI2PFL · 🟢 PPFL-AA · 🟣 AuthFormer
  
-| Samples | **ARBV** | Bimodal User Verification | CI2PFL | PPFL-AA | AuthFormer |
+#### Chart 1: Verification accuracy (%) as data grows (higher is better)
+ 
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #9ca3af, #fb923c, #22c55e, #a855f7"}}}}%%
+xychart-beta
+    title "Verification Accuracy (%) vs. Sample Size"
+    x-axis "Sample size" ["1,000", "2,000", "3,000", "4,000", "5,000"]
+    y-axis "Accuracy (%)" 75 --> 100
+    line [85, 87, 89, 91, 95]
+    line [78, 80, 82, 84, 86]
+    line [79, 81, 83, 85, 87]
+    line [80, 82, 84, 86, 88]
+    line [81, 83, 85, 87, 89]
+```
+ 
+| Samples | 🔵 ARBV | ⚪ Bimodal | 🟠 CI2PFL | 🟢 PPFL-AA | 🟣 AuthFormer |
 |---|---|---|---|---|---|
 | 1,000 | **85%** | 78% | 79% | 80% | 81% |
 | 2,000 | **87%** | 80% | 81% | 82% | 83% |
@@ -44,9 +59,34 @@ Federated:   θ ← θ − η · Σ (n_i / n) ∇L_i        # privacy-preserving
 | 4,000 | **91%** | 84% | 85% | 86% | 87% |
 | 5,000 | **95%** | 86% | 87% | 88% | 89% |
  
-ARBV outperforms every baseline at every sample size, and its lead grows as data increases.
+#### Chart 2: Error rate (%) as data grows (lower is better)
  
-#### Security and usability
+Error rate = 100% − accuracy, calculated from the same values as Chart 1.
+ 
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #9ca3af, #fb923c, #22c55e, #a855f7"}}}}%%
+xychart-beta
+    title "Error Rate (%) vs. Sample Size"
+    x-axis "Sample size" ["1,000", "2,000", "3,000", "4,000", "5,000"]
+    y-axis "Error rate (%)" 0 --> 25
+    line [15, 13, 11, 9, 5]
+    line [22, 20, 18, 16, 14]
+    line [21, 19, 17, 15, 13]
+    line [20, 18, 16, 14, 12]
+    line [19, 17, 15, 13, 11]
+```
+ 
+| Samples | 🔵 ARBV | ⚪ Bimodal | 🟠 CI2PFL | 🟢 PPFL-AA | 🟣 AuthFormer |
+|---|---|---|---|---|---|
+| 1,000 | **15%** | 22% | 21% | 20% | 19% |
+| 2,000 | **13%** | 20% | 19% | 18% | 17% |
+| 3,000 | **11%** | 18% | 17% | 16% | 15% |
+| 4,000 | **9%** | 16% | 15% | 14% | 13% |
+| 5,000 | **5%** | 14% | 13% | 12% | 11% |
+ 
+At 5,000 samples, ARBV's error rate (5%) is less than half that of the best baseline (11%).
+ 
+#### Security and usability summary
  
 | Metric | ARBV | Baselines |
 |---|---|---|
@@ -61,8 +101,7 @@ Datasets: VoxCeleb and FVC2002
 🔐 Stronger fintech authentication · 🛡️ Privacy by design (data stays on-device) · ⚡ Real-time defense · 🔄 Continuous adaptation to new threats
  
 `adversarial-robustness` `biometrics` `federated-learning` `explainable-ai` `mobile-banking-security`
- 
----
- 
+  
+--- 
 <sub>© 2026 Udoy Sankar Saha. All rights reserved. This summary may not be copied, redistributed, or reused without written permission.</sub>
  
