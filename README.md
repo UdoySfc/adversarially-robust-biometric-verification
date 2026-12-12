@@ -1,4 +1,4 @@
-## Adversarially Robust Biometric Verification (ARBV) for Mobile Banking
+## Adversarial Robustness Mechanism for Safeguarding Biometric Verification Across Mobile Financial Applications
 
 ARBV protects mobile banking biometric authentication from adversarial attacks using explainable-AI feature selection, a CNN-RNN noise discriminator, and privacy-preserving federated learning. Up to 98.7% accuracy in simulated attack scenarios.
 
